@@ -22,12 +22,11 @@ _Resumo feito com o DeepSeek_
 * **Desvantagens:** Convergência lenta
 
 ### 4 Integração por Nós (Nodal Integration)
+Veja mais em: [Integração Nodal](https://hackmd.io/@xCTYMD0cSH6tPqcQwui0Sw/ryXnC-nygl)
 * **Ideia:** Usa os próprios nós da discretização como pontos de integração, com pesos baseados na densidade nodal.
 * **Exemplos:**
   - Direct Nodal Integration (DNI): Avalia o integrando nos nós e multiplica pelo volume associado a cada nó.
   - Stabilized Nodal Integration (SNI): Adiciona correções para evitar instabilidades (ex.: "hourglass modes").
-
-Veja mais em: [Integração Nodal](https://hackmd.io/@xCTYMD0cSH6tPqcQwui0Sw/ryXnC-nygl)
 
 * **Vantagens:**
   - Econômico computacionalmente.
