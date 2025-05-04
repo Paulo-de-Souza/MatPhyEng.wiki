@@ -50,7 +50,7 @@ $$\hat{f}(x) = p^T(x)(P^TW(x)P)^{-1}P^TW(x)y$$
 
 ## Características Importantes
 * **Suavidade:** A suavidade da aproximação depende da função de peso $wi(x)$ e da base $p(x)$.
-* **Interpolação/Aproximação:** Se $w_i​(x) \rightarrow \infty$ quando $x  \infty x_i$, o MLS interpola os dados. Caso contrário, apenas aproxima.
+* **Interpolação/Aproximação:** Se $w_i​(x)\rightarrow \infty$ quando $x \rightarrow x_i$, o MLS interpola os dados. Caso contrário, apenas aproxima.
 * **Custo Computacional**: Como a matriz $P^T W(x)P$ deve ser invertida para cada $x$, o método pode ser computacionalmente intensivo.
 
 ## Aplicações
@@ -125,10 +125,43 @@ A escolha do parâmetro $h$ define a vizinhança considerada para a aproximaçã
 
 ## Funções de peso usuais no MLS
 ### Função Gaussiana
+A função Gaussiana apresenta as seguintes características: 
+* Suave (infinitamente diferenciável).
+* Não tem suporte compacto estrito (peso nunca é exatamente zero), mas decai rapidamente.
+* Parâmetro h controla o raio de influência.
+
+E é definida pela equação:
+
+$$w_i = exp(-\left(\frac{|x-x_i|}{2} \right)^2)$$
+
 ### Spline Cúbico
+A spline cúbico apresenta:
+* Suporte compacto (peso zero para $r > 1$)
+* Duas vezes diferenciável 
+* Muito usada em métodos sem malha
+
+Sendo $r = |x-x_i|/h$, sua expressão é dada por:
+
+$$w_i(r) = 1 - 6r^2 + 8r^3 - 3r^4 \hspace{1cm} r \leq 1$$
+
 ### Função Flat Top
+Esse tipo de peso tem a característica de ser constante perto de $x_i$, o que é útil para interpolações exatas, ao definir $0 < \alpha < 1$, a expressão para a flat top é:
+
+$$w_i(r) = 1 \hspace{1cm} r \leq \alpha$$
+
+$$w_i(r) = \frac{(1-r)^2}{1-\alpha} \hspace{1cm}\alpha < r \leq 1$$
+
+$$w_i(r) = 0 \hspace{1cm} r > 1$$
+
 ### Função Exponencial com Suporte Compacto
+Suave dentro do suporte, porém complexa computacionalmente, é definida por:
+
+$$w_i(r) = exp(-\left(\frac{r^2}{1-r^2} \right)) \hspace{1cm} r < 1$$
+
 ### Função Linear Simples
+Por fim, um peso definido linearmente apresenta uma simplicidade em implementação, no entanto é diferenciável somente uma vez, sendo escrito conforme:
+
+$$w_i(r) = 1 -r \hspace{1cm} r \leq 1$$
 
 Uma comparação entre as funções é expressa na tabela
 
