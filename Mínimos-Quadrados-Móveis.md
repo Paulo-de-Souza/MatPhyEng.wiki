@@ -11,7 +11,7 @@ O **Método dos Mínimos Quadrados Móveis** (_Moving Least Squares_ - MLS) é u
 O MLS é uma extensão do método tradicional dos mínimos quadrados, mas com a diferença de que os pesos dos pontos variam de acordo com a posição de avaliação. Isso significa que a aproximação é local, ou seja, os pontos mais próximos da região de interesse têm maior influência no resultado.
 
 ## Funcionamento do MLS
-Dado um conjunto de pontos $\{x_i,y_i\}^n_{i=1}$, queremos aproximar uma função $f(x)$ na forma:
+Dado um conjunto de pontos { $x_i,y_i$ } $^n_{i=1}$, queremos aproximar uma função $f(x)$ na forma:
 
 $$f(x) \approx \hat{f}(x) = \sum_{j=1}^m p_j(x)a_j(x) = \mathbf{p}^T(x)\mathbf{a}(x)$$
 
