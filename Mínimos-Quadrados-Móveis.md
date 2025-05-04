@@ -111,7 +111,38 @@ $$\hat{f}(x,y) = a_0 + a_1x + a_2y + a_3xy + a_4x^2 + a_5y^2$$
 **Algumas Observações**
 * Custo Computacional: Bases maiores (com muitos termos) exigem inverter matrizes maiores, o que pode ser caro para muitos pontos.
 * Overfiting: Polinômios de alta ordem ou muitas interações podem levar a sobreajuste. Funções de peso bem escolhidas ajudam a controlar isso.
-* Implementação Em códigos, use bibliotecas como `numpy` para construir P e resolver o sistema linear.
+* Implementação: Em códigos, usar bibliotecas como `numpy` para construir $P$ e resolver o sistema linear.
+
+# Funções de Peso
+No método Moving Least Squares (MLS), a escolha da função peso $w_i(x)$ é crucial, pois determina a influência dos pontos vizinhos na aproximação local. As funções peso devem satisfazer duas propriedades principais:
+
+1. Decaimento com a distância: $w_i(x)$ deve diminuir conforme $|x-x_i|$ aumenta.
+2. Suporte compacto: Pode ser definida apenas numa região ao redor de $x$ (raio de influência $h$), reduzindo custo computacional.
+
+A escolha do parâmetro $h$ define a vizinhança considerada para a aproximação, podendo ser fixo ou adaptativo.
+* h pequeno: aproximação mais localizada (risco de underfitting).
+* h grande: suavização excessiva (risco de overfitting).
+
+## Funções de peso usuais no MLS
+### Função Gaussiana
+### Spline Cúbico
+### Função Flat Top
+### Função Exponencial com Suporte Compacto
+
+Uma comparação entre as funções é expressa na tabela
+
+| Função | Suporte Compacto? | Suavidade $C^k$ | Custo Computacional |
+|:-------|:-------|:------|:-------|:-------- |
+|Gaussiana | Não | $C^\infty$ | Alto |
+
+
+
+
+
+
+
+
+
 
 
 
