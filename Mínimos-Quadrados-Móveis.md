@@ -61,5 +61,57 @@ $$\hat{f}(x) = p^T(x)(P^TW(x)P)^{-1}P^TW(x)y$$
 ## Resumo
 O MLS é um método de aproximação local que usa ponderação por distância para ajustar funções a dados dispersos. Sua flexibilidade o torna útil em várias áreas, mas exige cuidado na escolha das funções de peso e base para garantir precisão e eficiência.
 
+# Base Polinomial de Segunda Ordem
+## Caso Unidimensional
+Para um polinômio quadrático, a base seria:
+
+$$p(x)=
+\begin{bmatrix}
+1 \\ 
+x \\ 
+x^2
+\end{bmatrix}
+$$
+
+e a matriz $P$ (para _N_ pontos) ficaria:
+
+$$P = 
+\begin{bmatrix}
+ 1 & x_1 & x_1^2 \\
+ 1 & x_2 & x_2^2 \\
+ \vdots & \vdots & \vdots \\
+1 & x_N & x_N^2  
+\end{bmatrix}
+$$
+
+## Caso Multidimensional
+Para casos multidimensionais irão surgir termos cruzados, um exemplo em superfície 2D, com termos até segunda ordem terá a base:
+
+$$p(x,y)=
+\begin{bmatrix}
+1 & x & y & xy & x^2 & y^2
+\end{bmatrix}^T
+$$
+
+e a matriz $P$ (para _N_ pontos do tipo ($x_i,y_i$)) ficaria:
+
+$$P = 
+\begin{bmatrix}
+ 1 & x_1 & y_1 & x_1y_1 & x_1^2 & y_1^2 \\
+ 1 & x_2 & y_2 & x_2y_2 & x_2^2 & y_2^2 \\
+ \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+ 1 & x_N & y_N & x_Ny_N & x_N^2 & y_N^2  
+\end{bmatrix}
+$$
+
+O cálculo do MLS segue os mesmos passos do caso 1D mas agora com 6 coeficientes
+
+$$\hat{f}(x,y) = a_0 + a_1x + a_2y + a_3xy + a_4x^2 + a_5y^2$$
+
+**Algumas Observações**
+* Custo Computacional: Bases maiores (com muitos termos) exigem inverter matrizes maiores, o que pode ser caro para muitos pontos.
+* Overfiting: Polinômios de alta ordem ou muitas interações podem levar a sobreajuste. Funções de peso bem escolhidas ajudam a controlar isso.
+* Implementação Em códigos, use bibliotecas como `numpy` para construir P e resolver o sistema linear.
+
 
 
