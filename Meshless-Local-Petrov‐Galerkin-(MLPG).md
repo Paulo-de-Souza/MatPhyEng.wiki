@@ -1,5 +1,9 @@
 # Meshless Local Petrov-Galerkin (MLPG)
 
+_Data: 03 de Maio de 2025_ 
+
+_Resumo feito com o DeepSeek_
+
 O MLPG (Meshless Local Petrov-Galerkin) é um método numérico que elimina completamente a necessidade de uma malha (não usa elementos finitos tradicionais). Utiliza nuvens de pontos para representar o domínio. Aplica o Petrov-Galerkin localmente, permitindo funções de teste diferentes das funções de forma. Foi proposto por Atluri e Zhu (1998) como uma alternativa aos métodos baseados em malha, sendo útil para problemas com:
 
 * Grandes deformações
@@ -29,13 +33,13 @@ Como não há malha, o MLPG usa aproximações como:
 * Cada nó tem um subdomínio de integração (círculo/esfera em 2D/3D).
 * A integração é feita apenas nesses subdomínios, sem necessidade de conectividade global.
 
-## Vantagens do MLPG
+### Vantagens do MLPG
 > Totalmente meshless → Ideal para problemas com grandes deformações ou trincas.  
 > Flexibilidade nas funções de teste → Pode melhorar estabilidade numérica.  
 > Adaptabilidade fácil → Refinamento só requer adicionar mais nós.  
 > Trata descontinuidades naturalmente → Não precisa de remalhagem.  
 
-## Desafios e Aplicações
+### Desafios e Aplicações
 **Desafios**
 
 ✖ Custo computacional → Integração em subdomínios locais pode ser mais cara que MEF tradicional.  
@@ -49,7 +53,7 @@ Problemas com grandes deformações (ex: metalurgia, biomecânica).
 Dinâmica de fluidos complexos (interação fluido-estrutura).  
 Problemas com domínios irregulares (geotecnia, materiais compósitos).  
 
-## Comparação com outros métodos Meshless
+### Comparação com outros métodos Meshless
 Método | Base de Aproximação | Integração | Petrov-Galerkin?
 --- | --- | --- | ---
 MLPG | MLS / RPIM | Local | Sim
@@ -57,12 +61,53 @@ EFG | MLS | Global | Não (Galerkin)
 RPIM | Funções Radiais | Global | Não (Galerkin)
 SPH | Kernel smoothing | Partículas | Não (colocação)
 
-## Implementação Prática do MLPG
+### Implementação Prática do MLPG
 1. Discretização: Distribuir nós no domínio.
 2. Aproximação: Usar MLS/RPIM para criar funções de forma.
 3. Integração local: Definir subdomínios $\Omega_s$​ e integrar.
 4. Impor condições de contorno: Técnicas como penalização ou Lagrangeanos.
 5. Resolver o sistema linear resultante.
+
+## Funções de Teste $v$
+A função de teste $v$ é uma ferramenta matemática que ajuda a "projetar" a equação diferencial em um espaço de funções mais simples. Algumas propriedades da função de teste incluem:
+
+1. Escolha Livre (Petrov-Galerkin)
+* No método clássico de Galerkin, $v$ é escolhida igual à função de forma (base $\phi_j$).
+* No MLPG, $v$ pode ser diferente, o que oferece maior flexibilidade. Exemplos comuns: Funções constantes por partes, Funções de Dirac (para métodos de colocação), Funções suaves (ex.: polinômios).
+
+2. Suporte Local
+* $v$ é não-nula apenas no subdomínio $\Omega_s$ associado a um nó
+* Fora de $\Omega_s$, $v=0$
+
+3. Interpretação Física
+* $v$ age como um "peso" que mede o resíduo $(\Lambda(u) - f)$ dentro de $\Omega_s$
+* A equação fracionada impõe que o resíduo seja "ortogonal" a $v$.
+
+**Comparação com Galerkin Tradicional**
+
+Aspecto | MLPG (Petrov-Galerkin) | MEF Clássico (Galerkin)
+--- | --- | ---
+Função de teste | $v \neq \phi_j$​ (livre escolha) | $v = \phi_j$​ ​ (igual à base)
+Integração | Local ($\Omega_s$​) | Global (elementos da malha)
+Aplicações | Problemas com descontinuidades | Domínios bem comportados
+
+**Apontamentos**
+1. Como escolher $v$?
+* Em problemas de elasticidade, $v$ pode ser uma função constante ou linear.
+* Para equações de convecção-difusão, $v$ pode incluir termos upwind.
+
+2. A integração local é precisa?
+* Depende da quadratura usada em $\Omega_s$. Pontos de Gauss são comuns.
+* Subdomínios muito pequenos podem levar a erros.
+
+3. Isso torna o MLPG mais lento que o MEF?
+* Pode ser, devido à integração em múltiplos subdomínios. Otimizações (como seleção adaptativa de $\Omega_s$) ajudam.
+
+## Tipos de Integração Numérica aplicadas ao MLPG
+
+
+
+
 
 
 
