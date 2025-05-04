@@ -128,18 +128,23 @@ A escolha do parâmetro $h$ define a vizinhança considerada para a aproximaçã
 ### Spline Cúbico
 ### Função Flat Top
 ### Função Exponencial com Suporte Compacto
+### Função Linear Simples
 
 Uma comparação entre as funções é expressa na tabela
 
 | Função | Suporte Compacto? | Suavidade $C^k$ | Custo Computacional |
-|:-------|:-------|:------|:-------|:-------- |
+| :--- | :--- | :--- | :--- | 
 |Gaussiana | Não | $C^\infty$ | Alto |
+| Exponencial| Sim | $C^\infty$ | Alto |
+| Spline Cúbico| Sim | $C^2$ | Moderado |
+| Flat Top| Sim |$C^1$ | Baixo |
+| Linear| Sim |$C^0$ | Muito Baixo |
 
-
-
-
-
-
+Quando Usar Cada Uma?
+* **Gaussiana:** Quando suavidade extrema é necessária (ex: reconstrução de superfícies).
+* **Spline Cúbico:** Métodos sem malha (EFGM) onde balancear suavidade e eficiência é crítico.
+* **Flat Top:** Para interpolação exata nos pontos.
+* **Linear:** Aplicações simples onde diferenciabilidade não é essencial.
 
 
 
