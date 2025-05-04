@@ -4,7 +4,7 @@ _Data: 03 de Maio de 2025_
 
 _Resumo feito com o DeepSeek_
 
-**Observação:** Neste resumo serão listadas as principais técnicas que aparecem dentro do contexto dos Métodos Sem-Malha, nenhuma delas será aprofundada aqui, para um texto completo sobre cada uma delas consulte o link (se disponível) que redireciona para a página que explica como ela funciona de fato.
+**Observação:** Neste resumo serão listadas as principais técnicas que aparecem dentro do contexto dos Métodos Sem-Malha, nenhuma delas será aprofundada aqui, para um texto completo sobre cada uma delas consulte o link (se disponível) que redireciona para a página no **HackMD** que explica como ela funciona de fato.
 ***
 
 ### **1 Quadratura de Gauss Convencional**
@@ -26,6 +26,8 @@ _Resumo feito com o DeepSeek_
 * **Exemplos:**
   - Direct Nodal Integration (DNI): Avalia o integrando nos nós e multiplica pelo volume associado a cada nó.
   - Stabilized Nodal Integration (SNI): Adiciona correções para evitar instabilidades (ex.: "hourglass modes").
+
+Veja mais em: [Integração Nodal](https://hackmd.io/@xCTYMD0cSH6tPqcQwui0Sw/ryXnC-nygl)
 
 * **Vantagens:**
   - Econômico computacionalmente.
