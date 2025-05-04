@@ -48,8 +48,18 @@ Substituindo $a(x)$ na expressão de $\hat{f}(x)$, temos:
 
 $$\hat{f}(x) = p^T(x)(P^TW(x)P)^{-1}P^TW(x)y$$
 
+## Características Importantes
+* **Suavidade:** A suavidade da aproximação depende da função de peso $wi(x)$ e da base $p(x)$.
+* **Interpolação/Aproximação:** Se $w_i​(x) \rightarrow \infty$ quando $x  \infty x_i$, o MLS interpola os dados. Caso contrário, apenas aproxima.
+* **Custo Computacional**: Como a matriz $P^T W(x)P$ deve ser invertida para cada $x$, o método pode ser computacionalmente intensivo.
 
+## Aplicações
+* Reconstrução de Superfícies: Usado em point cloud para gerar superfícies suaves.
+* Métodos Sem Malha (Meshfree): Em simulações físicas onde malhas são difíceis de gerar.
+* Computação Gráfica: Para deformação de objetos e animação.
 
+## Resumo
+O MLS é um método de aproximação local que usa ponderação por distância para ajustar funções a dados dispersos. Sua flexibilidade o torna útil em várias áreas, mas exige cuidado na escolha das funções de peso e base para garantir precisão e eficiência.
 
 
 
