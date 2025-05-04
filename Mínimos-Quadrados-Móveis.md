@@ -13,5 +13,9 @@ O MLS é uma extensão do método tradicional dos mínimos quadrados, mas com a 
 ## Funcionamento do MLS
 Dado um conjunto de pontos { $x_i,y_i$ } $^n_{i=1}$, queremos aproximar uma função $f(x)$ na forma:
 
-$$f(x) \approx \hat{f}(x) = \sum_{j=1}^m p_j(x)a_j(x) = \mathbf{p}^T(x)\mathbf{a}(x)$$
+$$
+f(x) \approx \hat{f}(x) = \sum_{j=1}^m p_j(x)a_j(x) = \bf{p}^T(x)\mathbf{a}(x)
+$$
+
+
 
