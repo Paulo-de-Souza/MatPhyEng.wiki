@@ -132,7 +132,7 @@ A função Gaussiana apresenta as seguintes características:
 
 E é definida pela equação:
 
-$$w_i = exp(-\left(\frac{|x-x_i|}{2} \right)^2)$$
+$$w_i = exp \left(-\left(\frac{|x-x_i|}{2} \right)^2 \right)$$
 
 ### Spline Cúbico
 A spline cúbico apresenta:
@@ -156,7 +156,7 @@ $$w_i(r) = 0 \hspace{1cm} r > 1$$
 ### Função Exponencial com Suporte Compacto
 Suave dentro do suporte, porém complexa computacionalmente, é definida por:
 
-$$w_i(r) = exp(-\left(\frac{r^2}{1-r^2} \right)) \hspace{1cm} r < 1$$
+$$w_i(r) = exp \left(-\left(\frac{r^2}{1-r^2} \right)\right) \hspace{1cm} r < 1$$
 
 ### Função Linear Simples
 Por fim, um peso definido linearmente apresenta uma simplicidade em implementação, no entanto é diferenciável somente uma vez, sendo escrito conforme:
