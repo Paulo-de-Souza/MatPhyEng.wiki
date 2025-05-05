@@ -66,7 +66,11 @@ A tabela a seguir da um referência geral das diferenças entre os dois métodos
 
 Critério | LS | MLS 
 ---|---|---
-
+Escopo | Global (coeficientes constantes) | Local (coeficientes variam com x)
+Função peso | Não usa | $w_i(x)$ (ex.: Gaussiana, função cúbica) 
+Sensibilidade | Alta | Baixa (pesos reduzem influência de distantes)
+Aplicação Típica | Ajuste de curvas, regressão | Métodos Meshless
+Custo Computacional | Baixo (resolve um sistema para todo o domínio) | Alto (resolve um sistema para cada ponto de interesse)
 
 # Base Polinomial de Segunda Ordem
 ## Caso Unidimensional
