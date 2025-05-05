@@ -68,6 +68,19 @@ SPH | Kernel smoothing | Partículas | Não (colocação)
 4. Impor condições de contorno: Técnicas como penalização ou Lagrangeanos.
 5. Resolver o sistema linear resultante.
 
+### Tópicos-Chave para Estudo
+Para se aprofundar no MLPG, é importante priorizar o entendimento sobre os seguintes tópicos:
+
+1. **Formulação fracionada local** (como a integração em subdomínios $\Omega_s$ funciona).
+2. **Escolha das funções de teste** $v$ (Petrov-Galerkin vs Galerkin)
+3. **Integração nodal e estabilização** (como evitar hourglass modes).
+4. **Aplicações em não-linearidades** (plasticidade, contato).
+
+Alguns desses serão debatidos ainda nessa página, outros são/serão destrinchados separadamente, quando disponíveis os links estarão abaixo: 
+* [Integração Nodal](https://hackmd.io/@xCTYMD0cSH6tPqcQwui0Sw/ryXnC-nygl)
+
+---
+
 ## Funções de Teste $v$
 A função de teste $v$ é uma ferramenta matemática que ajuda a "projetar" a equação diferencial em um espaço de funções mais simples. Algumas propriedades da função de teste incluem:
 
@@ -96,14 +109,18 @@ Aplicações | Problemas com descontinuidades | Domínios bem comportados
 * Em problemas de elasticidade, $v$ pode ser uma função constante ou linear.
 * Para equações de convecção-difusão, $v$ pode incluir termos upwind.
 
+Tipo de $v$| Vantagem | Exemplo
+--- | --- | --- 
+Constante | Simplicidade | $v=1$ em ($\Omega_s$​)
+Linear    | Melhor precisão | $v=x$
+Função de Dirac |​ Reduz as colocações pontuais | $v = \delta(x - x_i)$
+
 2. A integração local é precisa?
 * Depende da quadratura usada em $\Omega_s$. Pontos de Gauss são comuns.
 * Subdomínios muito pequenos podem levar a erros.
 
 3. Isso torna o MLPG mais lento que o MEF?
 * Pode ser, devido à integração em múltiplos subdomínios. Otimizações (como seleção adaptativa de $\Omega_s$) ajudam.
-
-## Tipos de Integração Numérica aplicadas ao MLPG
 
 
 
