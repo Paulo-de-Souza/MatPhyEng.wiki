@@ -8,5 +8,6 @@ Este tópico é totalmente dedicado a conteúdos de MeshFree/MeshLess.
 
 ### Métodos
 * [Meshless Local Petrov Galerkin (MLPG)](https://github.com/Paulo-de-Souza/MatPhyEng/wiki/Meshless-Local-Petrov%E2%80%90Galerkin-(MLPG))
+* [Partition of Unit Method (PUM)](https://github.com/Paulo-de-Souza/MatPhyEng/wiki/M%C3%A9todo-da-Parti%C3%A7%C3%A3o-da-Unidade-(PUM))
 
 ## Artigos Comentados
