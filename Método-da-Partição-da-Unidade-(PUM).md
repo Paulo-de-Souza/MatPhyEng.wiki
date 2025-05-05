@@ -36,7 +36,9 @@ Aplicação típica | GFEM, XFEM | MLPG, EFG
 
 ### Vantagens do PUM para Integração Nodal
 ✔ Consistência matemática: Garante precisão se $\phi_i$ for uma PU válida.
+
 ✔ Adaptabilidade: Permite usar funções de base locais para enriquecer a solução (ex.: capturar singularidades).
+
 ✔ Estabilidade: Reduz oscilações numéricas em comparação com métodos mais simples (como Voronoi).
 
 ### Desafios
